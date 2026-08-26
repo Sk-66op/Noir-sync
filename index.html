@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoirSync — Poster Design & Fast Website Builds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --paper:#F3F9FD;
+    --sky-100:#DCEEFB;
+    --sky-300:#9AD1F0;
+    --sky-400:#6BB6E8;
+    --sky-600:#2E8FCE;
+    --sky-700:#1E6FA6;
+    --ink:#0F2438;
+    --ink-soft:#4A6178;
+    --ink-faint:#8AA0B4;
+    --line:#CFE4F2;
+    --radius:14px;
+    --max:1180px;
+    --shadow-sm: 0 2px 10px rgba(15,36,56,0.06);
+    --shadow-md: 0 12px 32px rgba(15,36,56,0.12);
+    --shadow-lg: 0 24px 60px rgba(15,36,56,0.18);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.05;
+    margin:0;
+    color:var(--ink);
+  }
+
+  p{margin:0;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sky-700);
+    font-weight:600;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  section{padding:104px 0;}
+  @media (max-width:720px){ section{padding:72px 0;} }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 24px;
+    border-radius:999px;
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--white);
+    box-shadow:var(--shadow-sm);
+  }
+  .btn-primary:hover{ background:var(--sky-700); box-shadow:var(--shadow-md); transform:translateY(-2px); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  .btn-ghost:hover{ border-color:var(--sky-600); color:var(--sky-700); }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(243,249,253,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:21px;
+    letter-spacing:-0.01em;
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .logo-mark{
+    width:11px; height:11px; border-radius:3px;
+    background:linear-gradient(135deg, var(--sky-600), var(--sky-300));
+    display:inline-block;
+    transform:rotate(45deg);
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    align-items:center;
+    font-size:14.5px;
+    font-weight:600;
+  }
+  .nav-links a{ color:var(--ink-soft); transition:color 0.2s ease; }
+  .nav-links a:hover{ color:var(--sky-700); }
+  .nav-cta{ display:flex; align-items:center; gap:20px; }
+  .nav-toggle{ display:none; }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 110px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(36px, 5vw, 62px);
+    margin-top:18px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sky-600);
+  }
+  .hero-sub{
+    margin-top:22px;
+    max-width:480px;
+    font-size:17.5px;
+    color:var(--ink-soft);
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .hero-stats{
+    margin-top:46px;
+    display:flex;
+    gap:38px;
+    flex-wrap:wrap;
+  }
+  .hero-stat b{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    color:var(--ink);
+  }
+  .hero-stat span{
+    font-size:13px;
+    color:var(--ink-faint);
+  }
+
+  /* Poster stack - signature element */
+  .poster-stage{
+    position:relative;
+    height:460px;
+    perspective:1200px;
+  }
+  .poster{
+    position:absolute;
+    width:230px;
+    height:310px;
+    border-radius:10px;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:var(--shadow-lg);
+    transition:transform 0.5s cubic-bezier(.2,.8,.2,1);
+    will-change:transform;
+  }
+  .poster-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    opacity:0.75;
+  }
+  .poster h3{
+    font-size:29px;
+    line-height:1;
+  }
+  .poster-meta{
+    font-size:11.5px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.04em;
+  }
+  .poster--1{
+    background:var(--ink);
+    color:var(--white);
+    top:14px; left:56px;
+    transform:rotate(-9deg);
+    z-index:1;
+  }
+  .poster--2{
+    background:linear-gradient(160deg, var(--sky-600), var(--sky-400));
+    color:var(--white);
+    top:70px; left:220px;
+    transform:rotate(6deg);
+    z-index:2;
+  }
+  .poster--3{
+    background:var(--white);
+    color:var(--ink);
+    border:2px solid var(--ink);
+    top:150px; left:120px;
+    transform:rotate(-2deg);
+    z-index:3;
+  }
+  .poster--3 .poster-eyebrow{ color:var(--sky-700); opacity:1;}
+  .poster--3 h3{ color:var(--ink); }
+
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .poster-stage{ height:360px; margin-top:20px;}
+    .poster{ width:190px; height:250px; }
+    .poster--1{ left:20px; }
+    .poster--2{ left:150px; top:40px;}
+    .poster--3{ left:90px; top:110px;}
+  }
+
+  /* ---------- Services ---------- */
+  .section-head{
+    max-width:560px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(28px, 3.4vw, 40px);
+    margin-top:14px;
+  }
+  .section-head p{
+    margin-top:14px;
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  @media (max-width:820px){ .services-grid{ grid-template-columns:1fr; } }
+
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .service-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .service-card::before{
+    content:"";
+    position:absolute;
+    top:0; right:0;
+    width:140px; height:140px;
+    background:radial-gradient(circle at top right, var(--sky-100), transparent 70%);
+  }
+  .service-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--sky-600);
+    font-weight:600;
+  }
+  .service-card h3{
+    font-size:26px;
+    margin-top:16px;
+  }
+  .service-card p.service-desc{
+    margin-top:12px;
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:400px;
+  }
+  .service-list{
+    margin-top:22px;
+    list-style:none;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .service-list li{
+    font-size:14.5px;
+    color:var(--ink);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .service-list li::before{
+    content:"—";
+    color:var(--sky-500, var(--sky-600));
+  }
+  .service-foot{
+    margin-top:26px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .service-turnaround{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .service-turnaround b{ color:var(--ink); }
+
+  /* ---------- Process ---------- */
+  .process{ background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  @media (max-width:820px){ .process-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .process-grid{ grid-template-columns:1fr; } }
+
+  .process-step{
+    padding:0 24px 0 0;
+    border-right:1px solid var(--line);
+  }
+  .process-step:last-child{ border-right:none; }
+  @media (max-width:820px){
+    .process-step{ border-right:none; border-bottom:1px solid var(--line); padding:0 0 24px 0; margin-bottom:24px;}
+    .process-step:nth-child(odd){ padding-right:24px; border-right:1px solid var(--line); }
+  }
+  .process-num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:34px;
+    color:var(--sky-300);
+  }
+  .process-step h3{
+    font-size:19px;
+    margin-top:10px;
+  }
+  .process-step p{
+    margin-top:10px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Work ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  @media (max-width:900px){ .work-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .work-grid{ grid-template-columns:1fr; } }
+
+  .work-item{ display:flex; flex-direction:column; gap:14px; }
+  .work-visual{
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    aspect-ratio:4/3;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .work-item:hover .work-visual{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+
+  .mini-poster{
+    height:100%;
+    width:100%;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .mini-poster .poster-eyebrow{ font-size:10px; }
+  .mini-poster h4{ font-family:'Fraunces', serif; font-size:24px; margin:0; line-height:1; }
+
+  .browser-mock{
+    height:100%;
+    width:100%;
+    background:var(--white);
+    border:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+  }
+  .browser-bar{
+    display:flex;
+    gap:6px;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .browser-bar span{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--sky-300);
+  }
+  .browser-body{ padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .mock-nav{ height:10px; width:40%; background:var(--sky-100); border-radius:4px;}
+  .mock-hero{ flex:1; background:linear-gradient(135deg, var(--sky-100), var(--paper)); border-radius:6px; }
+  .mock-grid{ display:flex; gap:8px; height:34px; }
+  .mock-grid div{ flex:1; background:var(--sky-100); border-radius:4px; }
+
+  .work-label{ display:flex; align-items:baseline; justify-content:space-between; }
+  .work-label h4{ font-family:'Manrope',sans-serif; font-weight:700; font-size:15px; }
+  .work-label span{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-faint); }
+
+  /* ---------- Contact ---------- */
+  .contact{ background:var(--ink); color:var(--white); }
+  .contact .eyebrow{ color:var(--sky-300); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+  }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; gap:48px; } }
+
+  .contact h2{ color:var(--white); font-size:clamp(28px,3.4vw,40px); margin-top:14px;}
+  .contact-desc{ margin-top:16px; color:#B8CBDB; font-size:16px; max-width:420px; }
+
+  .contact-detail{
+    margin-top:36px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .contact-detail-item{ display:flex; flex-direction:column; gap:4px; }
+  .contact-detail-item span.label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sky-300);
+  }
+  .contact-detail-item a, .contact-detail-item p{
+    font-size:16px;
+    font-weight:600;
+    color:var(--white);
+  }
+
+  .form-card{
+    background:var(--white);
+    border-radius:16px;
+    padding:36px;
+    color:var(--ink);
+    box-shadow:var(--shadow-lg);
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:520px){ .form-row{ grid-template-columns:1fr; } }
+
+  .field{ margin-bottom:18px; display:flex; flex-direction:column; gap:7px; }
+  .field label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .field input, .field select, .field textarea{
+    font-family:'Manrope', sans-serif;
+    font-size:15px;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    outline:none;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--sky-600);
+    box-shadow:0 0 0 3px var(--sky-100);
+  }
+  .field textarea{ resize:vertical; min-height:96px; font-family:'Manrope', sans-serif; }
+
+  .form-submit{
+    width:100%;
+    justify-content:center;
+    margin-top:6px;
+    font-size:15.5px;
+    padding:15px 24px;
+  }
+
+  .form-note{
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    text-align:center;
+  }
+
+  .form-success{
+    display:none;
+    text-align:center;
+    padding:30px 10px;
+  }
+  .form-success.visible{ display:block; }
+  .form-success .check{
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--sky-100);
+    color:var(--sky-700);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px;
+    font-size:24px;
+  }
+  .form-success h3{ font-size:20px; }
+  .form-success p{ margin-top:10px; color:var(--ink-soft); font-size:14.5px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:36px 0;
+    border-top:1px solid var(--line);
+  }
+  .footer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    font-size:13.5px;
+    color:var(--ink-faint);
+  }
+  .footer-row a{ color:var(--ink-soft); font-weight:600; }
+  .footer-row a:hover{ color:var(--sky-700); }
+
+  /* Scroll reveal */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  :focus-visible{ outline:2px solid var(--sky-600); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-row">
+    <div class="logo"><span class="logo-mark"></span>NoirSync</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Poster Design &amp; Website Builds</span>
+      <h1>Sharp posters.<br>Sites that <em>ship fast</em>.</h1>
+      <p class="hero-sub">NoirSync is a two-track studio: bold, typography-led poster design for events, drops, and releases — and lean, fast-turnaround websites built to go live in days, not months.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a poster project</a>
+        <a href="#contact" class="btn btn-ghost">Get a fast website</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>48hr</b><span>first concept turnaround</span></div>
+        <div class="hero-stat"><b>5–7 days</b><span>average site launch</span></div>
+        <div class="hero-stat"><b>2 rounds</b><span>revisions included</span></div>
+      </div>
+    </div>
+    <div class="poster-stage" id="posterStage">
+      <div class="poster poster--1">
+        <span class="poster-eyebrow">Live / 09.14</span>
+        <h3>AFTERGLOW</h3>
+        <span class="poster-meta">Rooftop series — poster print</span>
+      </div>
+      <div class="poster poster--2">
+        <span class="poster-eyebrow">Film / 11.02</span>
+        <h3>MERIDIAN</h3>
+        <span class="poster-meta">Now screening — A2 print</span>
+      </div>
+      <div class="poster poster--3">
+        <span class="poster-eyebrow">Drop / 03</span>
+        <h3>CIRCUIT</h3>
+        <span class="poster-meta">Limited run — 18×24</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Two crafts, one studio.</h2>
+      <p>Every project gets the same fast, focused process — whether it's a single print poster or a full site launch.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <h3>Poster Design</h3>
+        <p class="service-desc">Concept-to-print poster design for gigs, films, drops, and events. Typography-led, built to hold a wall.</p>
+        <ul class="service-list">
+          <li>Concept development &amp; moodboard</li>
+          <li>Print-ready files (any standard size)</li>
+          <li>Digital versions for social &amp; web</li>
+          <li>Two rounds of revisions included</li>
+        </ul>
+        <div class="service-foot">
+          <span class="service-turnaround">Turnaround <b>3–5 days</b></span>
+          <a href="#contact" class="btn btn-ghost">Get started</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">02</span>
+        <h3>Website Builds</h3>
+        <p class="service-desc">Fast-launch websites — portfolios, landing pages, and small business sites, live in days.</p>
+        <ul class="service-list">
+          <li>Mobile-first, fast-loading build</li>
+          <li>Up to 5 pages, custom layout</li>
+          <li>Contact forms &amp; basic SEO setup</li>
+          <li>One round of post-launch fixes</li>
+        </ul>
+        <div class="service-foot">
+          <span class="service-turnaround">Turnaround <b>5–7 days</b></span>
+          <a href="#contact" class="btn btn-ghost">Get started</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it runs</span>
+      <h2>From brief to delivery — no wasted steps.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <span class="process-num">01</span>
+        <h3>Brief</h3>
+        <p>Tell us the project, the deadline, and the vibe you're after. Takes 5 minutes.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="process-num">02</span>
+        <h3>Concept</h3>
+        <p>We send a first-pass direction within 48 hours — poster comp or site wireframe.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="process-num">03</span>
+        <h3>Refine</h3>
+        <p>Two fast rounds of revisions based on your notes. No endless back-and-forth.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="process-num">04</span>
+        <h3>Deliver</h3>
+        <p>Print-ready files land in your inbox, or your site goes live — on schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Recent work</span>
+      <h2>A mix of prints and launches.</h2>
+    </div>
+    <div class="work-grid">
+      <div class="work-item reveal">
+        <div class="work-visual">
+          <div class="mini-poster" style="background:var(--ink); color:var(--white);">
+            <span class="poster-eyebrow">Gig / 07.19</span>
+            <h4>AUTOBAHN</h4>
+          </div>
+        </div>
+        <div class="work-label"><h4>Autobahn — gig poster</h4><span>Poster</span></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-visual">
+          <div class="browser-mock">
+            <div class="browser-bar"><span></span><span></span><span></span></div>
+            <div class="browser-body">
+              <div class="mock-nav"></div>
+              <div class="mock-hero"></div>
+              <div class="mock-grid"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-label"><h4>Kessler Studio — portfolio site</h4><span>Website</span></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-visual">
+          <div class="mini-poster" style="background:linear-gradient(160deg, var(--sky-600), var(--sky-400)); color:var(--white);">
+            <span class="poster-eyebrow">Product / 04</span>
+            <h4>SATURN</h4>
+          </div>
+        </div>
+        <div class="work-label"><h4>Saturn — product drop poster</h4><span>Poster</span></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-visual">
+          <div class="browser-mock">
+            <div class="browser-bar"><span></span><span></span><span></span></div>
+            <div class="browser-body">
+              <div class="mock-nav"></div>
+              <div class="mock-hero"></div>
+              <div class="mock-grid"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-label"><h4>Fernweg Coffee — landing page</h4><span>Website</span></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-visual">
+          <div class="mini-poster" style="background:var(--white); color:var(--ink); border:2px solid var(--ink);">
+            <span class="poster-eyebrow" style="color:var(--sky-700); opacity:1;">Film / 09</span>
+            <h4>MERIDIAN</h4>
+          </div>
+        </div>
+        <div class="work-label"><h4>Meridian — film poster</h4><span>Poster</span></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-visual">
+          <div class="browser-mock">
+            <div class="browser-bar"><span></span><span></span><span></span></div>
+            <div class="browser-body">
+              <div class="mock-nav"></div>
+              <div class="mock-hero"></div>
+              <div class="mock-grid"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-label"><h4>Norrland Realty — business site</h4><span>Website</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Start a project</span>
+      <h2>Tell us what you need.</h2>
+      <p class="contact-desc">Fill in the form and we'll reply within one business day with a scoped quote and timeline.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-item">
+          <span class="label">Email</span>
+          <a href="mailto:beyours090@gmail.com">beyours090@gmail.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <span class="label">Response time</span>
+          <p>Within 24 hours, Mon–Fri</p>
+        </div>
+        <div class="contact-detail-item">
+          <span class="label">Based in</span>
+          <p>Remote — working with clients worldwide</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="projectForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" name="name" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input type="email" id="fEmail" name="email" required placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fService">Service needed</label>
+            <select id="fService" name="service" required>
+              <option value="" disabled selected>Select one</option>
+              <option value="Poster Design">Poster Design</option>
+              <option value="Website Build">Website Build</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fBudget">Budget range</label>
+            <select id="fBudget" name="budget">
+              <option value="" disabled selected>Select one</option>
+              <option value="Under $500">Under $500</option>
+              <option value="$500–1,000">$500–1,000</option>
+              <option value="$1,000–2,500">$1,000–2,500</option>
+              <option value="$2,500+">$2,500+</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fDeadline">Preferred deadline</label>
+          <input type="date" id="fDeadline" name="deadline">
+        </div>
+        <div class="field">
+          <label for="fDetails">Project details</label>
+          <textarea id="fDetails" name="details" required placeholder="What are you looking to create? Include any references, sizes, or must-haves."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send project request</button>
+        <p class="form-note">Submitting opens your email client with the details pre-filled.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="check">✓</div>
+        <h3>Request ready to send</h3>
+        <p>Your email client should have opened with the details filled in. If not, email us directly at beyours090@gmail.com.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 NoirSync. All rights reserved.</span>
+    <a href="mailto:beyours090@gmail.com">beyours090@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  // Poster parallax
+  (function(){
+    var stage = document.getElementById('posterStage');
+    var posters = stage ? stage.querySelectorAll('.poster') : [];
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(stage && !reduced && window.matchMedia('(min-width: 981px)').matches){
+      var baseRot = [-9, 6, -2];
+      stage.addEventListener('mousemove', function(e){
+        var rect = stage.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        posters.forEach(function(p, i){
+          var depth = (i + 1) * 6;
+          p.style.transform = 'rotate(' + (baseRot[i] + x * 4) + 'deg) translate(' + (x * depth) + 'px,' + (y * depth) + 'px)';
+        });
+      });
+      stage.addEventListener('mouseleave', function(){
+        posters.forEach(function(p, i){
+          p.style.transform = 'rotate(' + baseRot[i] + 'deg)';
+        });
+      });
+    }
+  })();
+
+  // Scroll reveal
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function(el){ obs.observe(el); });
+  })();
+
+  // Contact form
+  (function(){
+    var form = document.getElementById('projectForm');
+    var success = document.getElementById('formSuccess');
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var data = new FormData(form);
+      var name = data.get('name') || '';
+      var email = data.get('email') || '';
+      var service = data.get('service') || '';
+      var budget = data.get('budget') || 'Not specified';
+      var deadline = data.get('deadline') || 'Not specified';
+      var details = data.get('details') || '';
+
+      var subject = 'Project request — ' + service + ' (' + name + ')';
+      var body =
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Service: ' + service + '\n' +
+        'Budget: ' + budget + '\n' +
+        'Deadline: ' + deadline + '\n\n' +
+        'Details:\n' + details;
+
+      var mailto = 'mailto:beyours090@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = mailto;
+
+      form.style.display = 'none';
+      success.classList.add('visible');
+    });
+  })();
+</script>
+
+</body>
+</html>
